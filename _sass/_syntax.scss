@@ -12,18 +12,23 @@ div.highlighter-rouge, figure.highlight {
   box-shadow: $box-shadow;
   font-size: $type-size-4;
 
-  &:before {
+  /* the "Copy" button that assets/js/copy-code.js puts in the corner */
+  .code-copy {
     position: absolute;
     top: 0;
     right: 0;
-    padding: 0.5em;
+    padding: 0.5em 0.75em;
+    border: 0;
+    border-radius: 0 $border-radius 0 $border-radius;
     background-color: $lighter-gray;
-    content: "\f121";
-    font-family: "Font Awesome 6 Free" !important;
-    font-size: $type-size-6;
+    color: $gray;
+    font-size: 0.75rem;
     line-height: 1;
-    text-transform: none;
-    speak: none;
+
+    &:hover,
+    &:focus {
+      color: $text-color;
+    }
   }
 
   .highlight {

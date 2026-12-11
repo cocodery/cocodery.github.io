@@ -2,6 +2,11 @@
    MASTHEAD
    ========================================================================== */
 
+/* The masthead is fixed to the top of the window: stop #anchor targets from landing underneath it. */
+html {
+  scroll-padding-top: $masthead-height + 15px;
+}
+
 .masthead {
   position: fixed;
   background: white;

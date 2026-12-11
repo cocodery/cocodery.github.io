@@ -27,11 +27,11 @@ on operating systems and profiling tools at Fudan University for one year.
 
 ## Publications
 
-##### 2026
+### 2026
 
-- **Type-Safe Monotonic Object Evolution** 
-  Alexandra Mirrlees-Black, Haoyu Wu, Gregor Richards, Fabian Muehlboeck
-  in OOPSLA 2026 [[paper](https://dl.acm.org/doi/pdf/10.1145/3798252)]
+- **Type-Safe Monotonic Object Evolution** [[paper](https://dl.acm.org/doi/pdf/10.1145/3798252)]<br>
+  Alexandra Mirrlees-Black, **Haoyu Wu**, Gregor Richards, Fabian Muehlboeck<br>
+  *In OOPSLA 2026*
 
 <!-- ## Talks
 
