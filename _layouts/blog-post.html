@@ -1,0 +1,23 @@
+---
+layout: blog
+---
+{% comment %} One blog entry: title, date line with tags, then the text. {% endcomment %}
+{% include base_path %}
+
+<article class="blog-post" itemscope itemtype="http://schema.org/BlogPosting">
+  <header class="blog-post__header">
+    <h1 class="blog-post__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+    <p class="blog-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% if page.tags.size > 0 %}
+      <span class="blog-meta__tags">
+        {% for tag in page.tags %}<a class="blog-chip" href="{{ base_path }}/blogs/tags/#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
+      </span>
+      {% endif %}
+    </p>
+  </header>
+
+  <div class="blog-post__content" itemprop="articleBody">
+    {{ content }}
+  </div>
+</article>

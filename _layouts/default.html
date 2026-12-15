@@ -9,18 +9,17 @@ layout: compress
 
 <head>
   {% include head.html %}
-  {% include head/custom.html %}
 </head>
 
-<body>
+{% comment %} A layout can set "body_class" in its header; the blog layouts use it to scope their styles. {% endcomment %}
+<body{% if layout.body_class %} class="{{ layout.body_class }}"{% endif %}>
 
   {% include masthead.html %}
 
   {{ content }}
 
   <script src="{{ base_path }}/assets/js/main.min.js"></script>
-  <script src="{{ base_path }}/assets/js/copy-code.js"></script>
-  <script src="{{ base_path }}/assets/js/external-links.js"></script>
+  <script src="{{ base_path }}/assets/js/site.js"></script>
 
 </body>
 

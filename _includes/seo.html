@@ -13,7 +13,7 @@
 <meta property="og:url" content="{{ seo_url }}">
 
 {% if page.excerpt %}
-  <meta property="og:description" content="{{ page.description | default: page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">
+  <meta property="og:description" content="{{ page.description | default: page.excerpt | markdownify | strip_html | normalize_whitespace | strip | escape_once }}">
 {% endif %}
 
 {% if page.date %}

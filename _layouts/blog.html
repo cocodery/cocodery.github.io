@@ -1,0 +1,45 @@
+---
+layout: default
+body_class: blog
+---
+{% comment %}
+  The frame shared by every blog page: the blog's name with its description beside it, the page
+  itself, and a footer. On the pages that list entries, the list and the tags page ("blog_list: true"
+  in their header), the blog's name is the page's main heading, and every tag is listed under it.
+  Its styles are in _sass/_blog.scss and apply only inside <body class="blog">.
+{% endcomment %}
+{% include base_path %}
+{% if page.blog_list %}{% assign blog_heading = "h1" %}{% else %}{% assign blog_heading = "p" %}{% endif %}
+
+<div class="blog-container">
+  <header class="blog-header">
+    <div class="blog-header__block">
+      <div class="blog-header__line">
+        <{{ blog_heading }} class="blog-header__title"><a href="{{ base_path }}/blogs/">{{ site.blog.title }}</a></{{ blog_heading }}>
+        {% if site.blog.description %}
+        <p class="blog-header__description">{{ site.blog.description }}</p>
+        {% endif %}
+      </div>
+
+      {% if page.blog_list %}
+      {% assign blog_tags = site.blogs | map: "tags" | compact | uniq | sort_natural %}
+      {% if blog_tags.size > 0 %}
+      <nav class="blog-chips blog-header__tags" aria-label="Tags">
+        {% for tag in blog_tags %}
+        {% assign tagged = site.blogs | where_exp: "post", "post.tags contains tag" %}
+        <a class="blog-chip" href="{{ base_path }}/blogs/tags/#{{ tag | slugify }}">{{ tag }} <span class="blog-chip__count">({{ tagged.size }})</span></a>
+        {% endfor %}
+      </nav>
+      {% endif %}
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="blog-main">
+    {{ content }}
+  </main>
+
+  <footer class="blog-footer">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}</p>
+  </footer>
+</div>

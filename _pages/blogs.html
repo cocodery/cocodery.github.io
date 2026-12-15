@@ -1,0 +1,17 @@
+---
+layout: blog
+title: "Blogs"
+permalink: /blogs/
+blog_list: true
+---
+{% comment %}
+  The list of blog entries, newest first. "blog_list: true" above makes _layouts/blog.html
+  list every tag under the blog's name, above this list.
+{% endcomment %}
+{% assign posts = site.blogs | sort: "date" | reverse %}
+
+<ul class="blog-list">
+  {% for post in posts %}
+  {% include blog-list-item.html post=post %}
+  {% endfor %}
+</ul>

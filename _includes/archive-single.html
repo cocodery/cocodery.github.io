@@ -1,9 +1,0 @@
-{% include base_path %}
-
-{% comment %} One row of a post list: title on the left, publication date on the right. {% endcomment %}
-<article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-  <h3 class="archive__item-title" itemprop="headline">
-    <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
-  </h3>
-  <time class="archive__item-date" datetime="{{ post.date | date_to_xmlschema }}" itemprop="datePublished">{{ post.date | date: '%b %d, %Y' }}</time>
-</article>

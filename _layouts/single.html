@@ -3,7 +3,11 @@ layout: default
 ---
 
 <div id="main" role="main">
-  {% include sidebar.html %}
+  {% if page.author_profile or layout.author_profile %}
+  <div class="sidebar sticky">
+    {% include author-profile.html %}
+  </div>
+  {% endif %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.date %}

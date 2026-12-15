@@ -24,7 +24,8 @@ html {
   &__inner-wrap {
     @include container;
     @include clearfix;
-    padding: 1em 1em 1em;
+    height: 100%;
+    padding: 0 1em;
     font-family: $sans-serif-narrow;
 
     @include breakpoint($x-large) {
@@ -41,7 +42,16 @@ html {
   }
 }
 
+/* The links are centred in the bar. They used to start 1em down and hang below the
+   bar's bottom border, hiding the middle of that line and the page just under it. */
 .masthead__menu {
+  display: flex;
+  align-items: center;
+  height: 100%;
+
+  .greedy-nav {
+    flex: 1 1 auto;
+  }
 
   ul {
     margin: 0;

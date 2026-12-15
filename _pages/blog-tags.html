@@ -1,0 +1,24 @@
+---
+layout: blog
+title: "Blog tags"
+permalink: /blogs/tags/
+blog_list: true
+---
+{% comment %}
+  Every tag, then under each one its entries, newest first. "blog_list: true" above gives this
+  page the same header as the list of entries, so the tags under the blog's name lead to the
+  sections here. Tag links elsewhere point at #tag-name here too.
+{% endcomment %}
+{% assign blog_tags = site.blogs | map: "tags" | compact | uniq | sort_natural %}
+
+{% for tag in blog_tags %}
+{% assign tagged = site.blogs | where_exp: "post", "post.tags contains tag" | sort: "date" | reverse %}
+<section class="blog-tag" id="{{ tag | slugify }}">
+  <h2 class="blog-tag__heading">{{ tag }}</h2>
+  <ul class="blog-list blog-list--compact">
+    {% for post in tagged %}
+    {% include blog-list-item.html post=post heading="h3" %}
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

@@ -1,0 +1,13 @@
+{% comment %}
+  One entry in a list of blog entries: its title with the date at the far right, then its first paragraph.
+  Usage: {% include blog-list-item.html post=post %}; add heading="h3" where the list sits under an h2.
+{% endcomment %}
+{% include base_path %}
+{% assign blog_item_heading = include.heading | default: "h2" %}
+<li class="blog-list__item">
+  <div class="blog-list__head">
+    <{{ blog_item_heading }} class="blog-list__title"><a href="{{ base_path }}{{ include.post.url }}">{{ include.post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></{{ blog_item_heading }}>
+    <time class="blog-list__date" datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time>
+  </div>
+  <div class="blog-list__excerpt">{{ include.post.excerpt }}</div>
+</li>

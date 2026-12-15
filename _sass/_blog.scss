@@ -1,0 +1,494 @@
+/* ==========================================================================
+   BLOG
+   The blog pages (_layouts/blog.html and the pages built on it): one narrow
+   reading column on the site's white background, with serif text, sans-serif
+   headings and warm accents. Every rule sits under body.blog, so the rest of
+   the site is not affected.
+   ========================================================================== */
+
+$blog-width       : 720px;    // the text column; the page is centred around it
+$blog-name-size   : 1.75rem;  // the blog's name at the top of every blog page
+$blog-chip-gap    : 0.5rem;   // between tag chips, across and down
+$blog-tint        : #f5f0e8;  // code, tag chips
+$blog-tint-strong : #ebe1d2;  // the same, on hover
+$blog-rule        : #e0d8cc;  // dividing lines
+$blog-slider      : #d5bda8;  // the slider under code too wide for its block
+$blog-slider-hover: #c5a388;
+$blog-text        : #3d3d3d;
+$blog-heading     : #2c2c2c;
+$blog-muted       : #6b6b6b;  // dates, descriptions, counts
+$blog-link        : #8b4513;
+$blog-link-hover  : #a0522d;
+$blog-serif       : Georgia, "Times New Roman", serif;
+$blog-sans        : $sans-serif;
+
+body.blog {
+  padding-bottom: 0;
+  color: $blog-text;
+
+  /* ---- frame ---- */
+
+  .blog-container {
+    max-width: calc(#{$blog-width} + 6rem);  // the column plus the padding on both sides
+    margin: 0 auto;
+    padding: 3rem 3rem 2rem;
+    font-family: $blog-serif;
+    line-height: 1.6;
+
+    @media (max-width: 600px) {
+      padding: 1.5rem;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      margin: 2.25rem 0 0.75rem;
+      color: $blog-heading;
+      font-family: $blog-sans;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 1.5rem;
+    }
+  }
+
+  /* Links everywhere in the frame. :where() keeps this rule weaker than the
+     ones for particular links below (chips, titles). */
+  :where(.blog-container) a {
+    color: $blog-link;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  :where(.blog-container) a:hover,
+  :where(.blog-container) a:focus {
+    color: $blog-link-hover;
+    border-bottom-color: currentColor;
+  }
+
+  .blog-header {
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid $blog-rule;
+  }
+
+  /* The blog's name line and, on the list of entries and the tags page, the tags
+     under it. The block is only as wide as the name line, and the tags add no
+     width of their own (see .blog-header__tags), so no tag reaches past the
+     line's end. That is the layout without JavaScript; with it,
+     assets/js/site.js breaks the rows (see .blog-header__block--placed).
+     The minimum keeps a short line, say with no description, from squeezing
+     the tags. */
+  .blog-header__block {
+    width: fit-content;
+    min-width: min(100%, 30rem);
+    max-width: 100%;
+  }
+
+  /* the blog's name with its description beside it; on a narrow screen the description wraps below */
+  .blog-header__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  .blog-container .blog-header__title {
+    margin: 0;
+    font-family: $blog-sans;
+    font-size: $blog-name-size;
+    font-weight: 600;
+    line-height: 1.3;
+
+    a {
+      color: $blog-heading;
+      border-bottom: 0;
+
+      &:hover,
+      &:focus {
+        color: $blog-link;
+      }
+    }
+  }
+
+  .blog-container .blog-header__description {
+    margin: 0;
+    color: $blog-muted;
+    font-style: italic;
+  }
+
+  /* Every tag, under the blog's name on the list of entries and the tags page,
+     starting three characters in. The row takes the name's font so that "ch"
+     counts the name's characters; the chips set their own font back. Width 0
+     stretched to 100% means the row fills the block without making it wider. */
+  .blog-header__tags {
+    width: 0;
+    min-width: 100%;
+    margin-top: 1.25rem;
+    padding-left: 3ch;
+    font-family: $blog-sans;
+    font-size: $blog-name-size;
+    font-weight: 600;
+
+    .blog-chip {
+      font-family: $blog-serif;
+      font-weight: normal;
+    }
+  }
+
+  /* Set by assets/js/site.js, which breaks the tags into rows itself: a
+     row's last tag starts before the description ends but may reach past it, up
+     to where the year starts in the dates below (the same gap from the column's
+     edge on a narrow screen). So the block spans the column, and the breaks it
+     puts between rows make the space between them. */
+  .blog-header__block--placed {
+    width: auto;
+
+    .blog-header__tags {
+      row-gap: 0;
+    }
+  }
+
+  .blog-header__tag-break {
+    flex-basis: 100%;
+    height: $blog-chip-gap;
+  }
+
+  .blog-footer {
+    margin-top: 4.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $blog-rule;
+    color: $blog-muted;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .blog-container .blog-footer p {
+    margin: 0 0 0.5rem;
+  }
+
+  /* ---- the list of entries ---- */
+
+  .blog-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog-list__item {
+    margin: 0 0 3rem;
+    padding: 0 0 2.25rem;
+    border-bottom: 1px solid $blog-rule;
+
+    &:last-child {
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  /* The title on the left and the date at the far right, level with the title's
+     last line. On a narrow screen the date goes under the title instead. */
+  .blog-list__head {
+    display: flex;
+    align-items: baseline;       // browsers without "last baseline" use the first line
+    align-items: last baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 0.75rem;
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+      align-items: flex-start;   // "last baseline" would push a column to the right
+      gap: 0.25rem;
+    }
+  }
+
+  .blog-container .blog-list__title {
+    min-width: 0;
+    margin: 0;
+    font-size: 1.4rem;
+
+    a:hover,
+    a:focus {
+      border-bottom-color: transparent;
+    }
+  }
+
+  .blog-list__date {
+    flex: none;
+    color: $blog-muted;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .blog-container .blog-list__excerpt p {
+    margin: 0;
+  }
+
+  /* the smaller version on the tags page */
+  .blog-list--compact {
+    .blog-list__item {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .blog-list__title {
+      font-size: 1.2rem;
+    }
+
+    .blog-list__excerpt {
+      font-size: 0.95rem;
+    }
+  }
+
+  /* the date and tags under an entry's title, on its own page */
+  .blog-container .blog-meta {
+    margin: 0;
+    color: $blog-muted;
+    font-size: 0.9rem;
+  }
+
+  .blog-meta__tags {
+    margin-left: 0.5rem;
+
+    .blog-chip {
+      margin: 0 0 0 0.25rem;
+      padding: 0.1rem 0.5rem;
+      color: $blog-muted;
+      font-size: 0.8rem;
+    }
+  }
+
+  /* tag chips */
+  .blog-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $blog-chip-gap;
+  }
+
+  .blog-chip {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-bottom: 0;
+    border-radius: 3px;
+    background-color: $blog-tint;
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    &:hover,
+    &:focus {
+      border-bottom: 0;
+      background-color: $blog-tint-strong;
+    }
+  }
+
+  .blog-chip__count {
+    color: $blog-muted;
+    font-size: 0.75rem;
+  }
+
+  /* ---- one entry ---- */
+
+  .blog-post__header {
+    margin-bottom: 2.25rem;
+  }
+
+  .blog-container .blog-post__title {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+
+    @media (max-width: 600px) {
+      font-size: 1.75rem;
+    }
+  }
+
+  .blog-post__content {
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1.1rem; }
+
+    ul,
+    ol {
+      margin: 0 0 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+
+      > p {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    blockquote {
+      margin: 1.5rem 0;
+      padding: 0 0 0 1.5rem;
+      border-left: 3px solid $blog-link;
+      color: $blog-muted;
+      font-style: italic;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.5rem auto;
+    }
+
+    hr {
+      margin: 2.25rem 0;
+      border-top-color: $blog-rule;
+    }
+
+    /* wide formulas scroll instead of overflowing the column */
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+
+  /* the "#" after each heading, added by assets/js/site.js */
+  .heading-anchor {
+    margin-left: 0.4em;
+    border-bottom: 0;
+    color: $blog-rule;
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+
+    &:hover,
+    &:focus {
+      border-bottom: 0;
+      color: $blog-link;
+      opacity: 1;
+    }
+  }
+
+  h2:hover .heading-anchor,
+  h3:hover .heading-anchor,
+  h4:hover .heading-anchor {
+    opacity: 1;
+  }
+
+  /* ---- the tags page ---- */
+
+  .blog-tag {
+    margin-bottom: 3rem;
+  }
+
+  .blog-container .blog-tag__heading {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid $blog-link;
+    font-size: 1.3rem;
+  }
+
+  /* ---- code ---- */
+
+  .blog-container {
+    p > code,
+    a > code,
+    li > code,
+    td > code,
+    h2 > code,
+    h3 > code {
+      padding: 0.15rem 0.35rem;
+      border: 0;
+      border-radius: 3px;
+      background-color: $blog-tint;
+      box-shadow: none;
+      font-size: 0.85em;
+
+      &:before,
+      &:after {
+        content: none;
+      }
+    }
+
+    /* Code blocks are as wide as the text column. The padding is on the pre
+       inside, which is what scrolls, so a line too long for the block slides
+       under the block's edges, with a slider along its bottom. */
+    div.highlighter-rouge,
+    figure.highlight {
+      margin: 0 0 1.5rem;
+      padding: 0 0 0.625rem;
+      border: 0;
+      border-radius: 5px;
+      background-color: $blog-tint;
+      box-shadow: none;
+
+      .highlight {
+        background: none;
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      pre {
+        margin: 0;
+      }
+
+      > pre,
+      > .highlight > pre {
+        padding: 1.25rem 1.5rem 0.625rem;
+        overflow-x: auto;
+
+        /* Chrome, Edge and Safari show this slider whenever the code is too
+           wide, also where the system hides scroll bars until one scrolls
+           (as macOS does by default). */
+        &::-webkit-scrollbar {
+          height: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+          margin: 0 1.5rem;  // as wide as the code
+        }
+
+        &::-webkit-scrollbar-thumb {
+          border-radius: 4px;
+          background-color: $blog-slider;
+
+          &:hover {
+            background-color: $blog-slider-hover;
+          }
+        }
+
+        /* Firefox shows its own thin slider, in the same colour. */
+        @supports not selector(::-webkit-scrollbar) {
+          scrollbar-width: thin;
+          scrollbar-color: $blog-slider transparent;
+        }
+      }
+
+      .code-copy {
+        border-radius: 0 5px 0 5px;
+        background-color: $blog-tint-strong;
+        color: $blog-muted;
+        font-family: $blog-sans;
+
+        &:hover,
+        &:focus {
+          color: $blog-heading;
+        }
+      }
+    }
+  }
+
+  /* syntax colours, in the same warm range */
+  .highlight {
+    .c, .c1, .cm, .cd, .cs, .ch, .cpf { color: #998; font-style: italic; }
+    .cp { color: #999; font-weight: bold; font-style: normal; }
+    .k, .kc, .kd, .kn, .kp, .kr, .kt { color: $blog-link; font-weight: bold; }
+    .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx { color: #b35900; }
+    .m, .mb, .mf, .mh, .mi, .mo, .il { color: #0086b3; }
+    .n, .na, .nb, .nc, .nd, .ne, .nf, .ni, .nl, .nn, .no, .nt, .nv, .nx,
+    .bp, .vc, .vg, .vi, .p, .w, .x, .l, .g, .go { color: $blog-text; }
+    .o, .ow { color: #666; }
+    .gh, .gu { color: $blog-link; font-weight: bold; }
+    .gd { color: #a33; }
+    .gi { color: #3a7a3a; }
+    .err { color: inherit; background: none; }
+  }
+}

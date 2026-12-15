@@ -56,8 +56,6 @@ include:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - assets/js/plugins
-  - assets/js/vendor
   - vendor
 
 # Blog entries live in _blogs/. Unlike _posts/, the file name needs no date:
@@ -75,6 +73,12 @@ feed:
     blogs:
       path: /feed.xml
 
+# The heading shown at the top of every blog page (the list, the tags page and
+# each entry). Entries can list "tags" in their header; /blogs/tags/ groups them.
+blog:
+  title: "Blogs"
+  description: "Notes on programming languages, compilers, and language runtimes"
+
 # Defaults
 defaults:
   # _blogs
@@ -82,8 +86,7 @@ defaults:
       path: ""
       type: blogs
     values:
-      layout: single
-      author_profile: true
+      layout: blog-post
   # _pages
   - scope:
       path: ""
@@ -108,18 +111,9 @@ timezone: Australia/Sydney # http://en.wikipedia.org/wiki/List_of_tz_database_ti
 
 # Plugins
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
 
 # HTML Compression
 # - http://jch.penibelst.de/
