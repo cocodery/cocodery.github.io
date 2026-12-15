@@ -10,9 +10,9 @@
 locale: "en-US"
 title: "Haoyu Wu"
 title_separator: "-"
-url: https://cocodery.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url: https://haoyuwuuu.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl: "" # the subpath of your site, e.g. "/blog"
-repository: "cocodery/cocodery.github.io"
+repository: "haoyuwuuu/haoyuwuuu.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -31,11 +31,11 @@ author:
 
   # Academic websites
   googlescholar: # URL
-  orcid: # URL
+  orcid: https://orcid.org/0009-0002-1880-8641
   arxiv: # URL
 
   # Repositories and software development
-  github: "cocodery"
+  github: "haoyuwuuu"
 
   # Social media
   # twitter: haoyuwu_pl # Username

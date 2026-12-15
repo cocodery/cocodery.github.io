@@ -1,0 +1,67 @@
+# Build the Jekyll site and deploy it to GitHub Pages.
+#
+# The site uses Jekyll 4, which the built-in GitHub Pages builder does not support,
+# so the site is built here instead. One-time setup in the repository:
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  # Allows a manual run from the Actions tab
+  workflow_dispatch:
+
+# Permissions the GITHUB_TOKEN needs to deploy to Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Run one deployment at a time. A newer push waits for the running one to finish
+# rather than cancelling it partway through a deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          # Runs 'bundle install' and caches the gems. Gemfile.lock is not committed,
+          # so a lockfile is generated on each run and gems resolve to their latest
+          # versions allowed by the Gemfile.
+          bundler-cache: true
+          cache-version: 0 # Increment to force the gem cache to be rebuilt
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build with Jekyll
+        # Writes the site to ./_site. Production mode turns on HTML compression
+        # (compress_html in _config.yml is skipped only in development).
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+
+      - name: Upload site
+        # Uploads ./_site by default
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

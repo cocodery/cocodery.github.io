@@ -20,7 +20,7 @@ checking and optimizer implementation of JVM, Rust compiler, and LLVM.
 
 Before studying at ANU, I earned my bachelor degree in Computer Science from
 Northeastern University in 2023, with the thesis topic
-[Compiler Design and Implementation - taking a subset of C as an example](https://github.com/cocodery/c2rvcompiler),
+[Compiler Design and Implementation - taking a subset of C as an example](https://github.com/haoyuwuuu/c2rvcompiler),
 which also won 3rd prize of the National Compiler Competition, under
 the supervision of Professor Daling Wang and Dr.Shuai Hou. Then I did research
 on operating systems and profiling tools at Fudan University for one year.
