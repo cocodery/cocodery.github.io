@@ -1,9 +1,9 @@
 /* ==========================================================================
    BLOG
    The blog pages (_layouts/blog.html and the pages built on it): one narrow
-   reading column on the site's white background, with serif text, sans-serif
-   headings and warm accents. Every rule sits under body.blog, so the rest of
-   the site is not affected.
+   reading column on the site's white background, in the fonts GitHub uses, with
+   warm accents. Every rule sits under body.blog, so the rest of the site is not
+   affected.
    ========================================================================== */
 
 $blog-width       : 720px;    // the text column; the page is centred around it
@@ -19,8 +19,9 @@ $blog-heading     : #2c2c2c;
 $blog-muted       : #6b6b6b;  // dates, descriptions, counts
 $blog-link        : #8b4513;
 $blog-link-hover  : #a0522d;
-$blog-serif       : Georgia, "Times New Roman", serif;
-$blog-sans        : $sans-serif;
+/* GitHub's fonts: the reader's system font, so there is nothing to download */
+$blog-font        : -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+$blog-mono        : ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
 body.blog {
   padding-bottom: 0;
@@ -32,7 +33,7 @@ body.blog {
     max-width: calc(#{$blog-width} + 6rem);  // the column plus the padding on both sides
     margin: 0 auto;
     padding: 3rem 3rem 2rem;
-    font-family: $blog-serif;
+    font-family: $blog-font;
     line-height: 1.6;
 
     @media (max-width: 600px) {
@@ -42,13 +43,22 @@ body.blog {
     h1, h2, h3, h4, h5, h6 {
       margin: 2.25rem 0 0.75rem;
       color: $blog-heading;
-      font-family: $blog-sans;
+      font-family: $blog-font;
       font-weight: 600;
       line-height: 1.3;
     }
 
     p {
       margin: 0 0 1.5rem;
+    }
+
+    table,
+    figcaption {
+      font-family: inherit;
+    }
+
+    tt, code, kbd, samp, pre, .highlight {
+      font-family: $blog-mono;
     }
   }
 
@@ -96,7 +106,6 @@ body.blog {
 
   .blog-container .blog-header__title {
     margin: 0;
-    font-family: $blog-sans;
     font-size: $blog-name-size;
     font-weight: 600;
     line-height: 1.3;
@@ -119,20 +128,18 @@ body.blog {
   }
 
   /* Every tag, under the blog's name on the list of entries and the tags page,
-     starting three characters in. The row takes the name's font so that "ch"
-     counts the name's characters; the chips set their own font back. Width 0
-     stretched to 100% means the row fills the block without making it wider. */
+     starting three characters in. The row takes the name's size and weight so
+     that "ch" counts the name's characters; the chips set their own back. Width
+     0 stretched to 100% means the row fills the block without making it wider. */
   .blog-header__tags {
     width: 0;
     min-width: 100%;
     margin-top: 1.25rem;
     padding-left: 3ch;
-    font-family: $blog-sans;
     font-size: $blog-name-size;
     font-weight: 600;
 
     .blog-chip {
-      font-family: $blog-serif;
       font-weight: normal;
     }
   }
@@ -466,7 +473,7 @@ body.blog {
         border-radius: 0 5px 0 5px;
         background-color: $blog-tint-strong;
         color: $blog-muted;
-        font-family: $blog-sans;
+        font-family: $blog-font;
 
         &:hover,
         &:focus {
